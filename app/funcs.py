@@ -1,3 +1,4 @@
+import os
 import subprocess
 from functools import partial
 
@@ -42,9 +43,4 @@ class CommandDict(dict):
         return value
 
 
-COMMANDS: dict[str, callable] = CommandDict(
-    {
-        "echo": echo,
-        "type": type_fn,
-    }
-)
+COMMANDS: dict[str, callable] = CommandDict({"echo": echo, "type": type_fn, "pwd": os.pwd})
