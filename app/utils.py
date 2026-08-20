@@ -14,7 +14,7 @@ def search_path(command: str) -> str | Path:
     dirs = os.environ.get("PATH", "")
     path_list = list(dict.fromkeys(dirs.split(os.pathsep)))
 
-    batches = zip_longest(os.scandir(path) for path in path_list if os.path.isdir(path))
+    batches = zip_longest(*[os.scandir(path) for path in path_list if os.path.isdir(path)])
 
     for batch in batches:
         for f in filter(lambda x: x is not None, batch):
