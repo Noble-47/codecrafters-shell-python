@@ -27,7 +27,7 @@ def execute_if_executable(command: str, args: list[str] | None = None) -> None:
     if args is None:
         args = []
     if exec_path:
-        args.insert(0, exec_path)
+        args.insert(0, command)
         subprocess.run(args, check=True)
     else:
         print(f"{command}: command not found")
