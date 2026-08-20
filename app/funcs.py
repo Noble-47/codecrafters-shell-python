@@ -3,11 +3,15 @@ from functools import partial
 
 from .utils import search_path
 
-BUILTINS = ["exit", "echo", "type"]
+BUILTINS = ["exit", "echo", "type", "pwd"]
 
 
 def echo(args: list[str]) -> None:
     print(" ".join(args))
+
+
+def pwd():
+    print(os.getcwd())
 
 
 def type_fn(args: list[str]) -> None:
@@ -42,9 +46,4 @@ class CommandDict(dict):
         return value
 
 
-COMMANDS: dict[str, callable] = CommandDict(
-    {
-        "echo": echo,
-        "type": type_fn,
-    }
-)
+COMMANDS: dict[str, callable] = CommandDict({"echo": echo, "type": type_fn, "pwd": pwd})
