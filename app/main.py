@@ -8,7 +8,7 @@ def parse(line: str) -> tuple[str, list[str] | None]:
     return words[0], None
 
 
-def echo(*args: str) -> None:
+def echo(args: list[str]) -> None:
     print(" ".join(args))
 
 
@@ -18,12 +18,11 @@ def main():
         command, args = parse(input())
         match command:
             case "exit":
-                pass
+                break
             case "echo":
                 echo(args)
             case _:
                 print(f"{command}: command not found")
-        break
 
 
 if __name__ == "__main__":
