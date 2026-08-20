@@ -3,3 +3,16 @@ name = "codecrafters-shell"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = []
+
+[tool.uv.workspace]
+members = [
+    ".",
+]
+
+[tool.uv.sources]
+codecrafters-shell = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "codecrafters-shell",
+]

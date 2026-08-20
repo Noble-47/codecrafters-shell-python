@@ -14,7 +14,7 @@ def main():
     while True:
         sys.stdout.write("$ ")
         command, args = parse(input())
-        command_func = funcs.COMMAND.get(command, None)
+        command_func = funcs.COMMANDS.get(command, None)
         if command == "exit":
             break
         if command_func is None:
