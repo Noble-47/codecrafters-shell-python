@@ -1,3 +1,6 @@
+import subprocess
+from functools import partial
+
 from .utils import search_path
 
 BUILTINS = ["exit", "echo", "type"]
@@ -19,7 +22,29 @@ def type_fn(args: list[str]) -> None:
             print(f"{arg}: not found")
 
 
-COMMANDS = {
-    "echo": echo,
-    "type": type_fn,
-}
+def execute_if_executable(command: str, args: list[str] | None = None) -> None:
+    exec_path = search_path(command)
+    if args is None:
+        args = []
+    if exec_path:
+        args.insert(0, exec_path)
+        subprocess.run(args, check=True)
+    else:
+        print(f"{command}: command not found")
+
+
+class CommandDict(dict):
+
+    def get(self, command):
+        value = super().get(command)
+        if value is None:
+            return partial(execute_if_executable, command)
+        return value
+
+
+COMMANDS: dict[str, callable] = CommandDict(
+    {
+        "echo": echo,
+        "type": type_fn,
+    }
+)
