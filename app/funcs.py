@@ -14,7 +14,7 @@ def type_fn(args: list[str]) -> None:
             continue
         path = search_path(arg)
         if path:
-            print(f"{arg} : is {path}")
+            print(f"{arg} is {path}")
         else:
             print(f"{arg}: not found")
 
