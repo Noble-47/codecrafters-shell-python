@@ -17,9 +17,13 @@ def main():
         command_func = funcs.COMMANDS.get(command, None)
         if command == "exit":
             break
-        if command_func is None:
+        elif command_func is None:
             print(f"{command}: command not found")
-        command_func(args)
+        else:
+            if args:
+                command_func(args)
+            else:
+                command_func()
 
 
 if __name__ == "__main__":
