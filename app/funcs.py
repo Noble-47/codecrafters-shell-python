@@ -9,6 +9,8 @@ def type_fn(args: list[str]) -> None:
     for arg in args:
         if arg in BUILTINS:
             print(f"{arg} is a shell builtin")
+        else:
+            print(f"{arg}: not found")
 
 
 COMMANDS = {
