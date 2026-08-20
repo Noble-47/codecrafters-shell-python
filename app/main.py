@@ -1,13 +1,7 @@
 import sys
 
+from .utils import parse
 from . import funcs
-
-
-def parse(line: str) -> tuple[str, list[str] | None]:
-    words = line.split(" ")
-    if len(words) > 1:
-        return words[0], words[1:]
-    return words[0], None
 
 
 def main():
