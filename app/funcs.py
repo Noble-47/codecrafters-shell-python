@@ -1,4 +1,3 @@
-import os
 import subprocess
 from functools import partial
 
@@ -23,10 +22,6 @@ def type_fn(args: list[str]) -> None:
             print(f"{arg}: not found")
 
 
-def pwd():
-    print(os.getcwd())
-
-
 def execute_if_executable(command: str, args: list[str] | None = None) -> None:
     exec_path = search_path(command)
     if args is None:
@@ -47,4 +42,9 @@ class CommandDict(dict):
         return value
 
 
-COMMANDS: dict[str, callable] = CommandDict({"echo": echo, "type": type_fn, "pwd": pwd})
+COMMANDS: dict[str, callable] = CommandDict(
+    {
+        "echo": echo,
+        "type": type_fn,
+    }
+)
