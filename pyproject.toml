@@ -2,7 +2,9 @@
 name = "codecrafters-shell"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "ruff>=0.16.3",
+]
 
 [tool.uv.workspace]
 members = [

@@ -1,7 +1,7 @@
 import sys
 
-from .utils import parse
 from . import funcs
+from .utils import parse
 
 
 def main():
@@ -13,11 +13,10 @@ def main():
             break
         elif command_func is None:
             print(f"{command}: command not found")
+        elif args:
+            command_func(args)
         else:
-            if args:
-                command_func(args)
-            else:
-                command_func()
+            command_func()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-from pathlib import Path
-from itertools import chain, zip_longest
 import os
+from itertools import zip_longest
+from pathlib import Path
 
 
 def parse(line: str) -> tuple[str, list[str] | None]:
