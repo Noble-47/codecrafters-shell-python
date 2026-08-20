@@ -1,5 +1,7 @@
 import sys
 
+from . import funcs
+
 
 def parse(line: str) -> tuple[str, list[str] | None]:
     words = line.split(" ")
@@ -8,21 +10,16 @@ def parse(line: str) -> tuple[str, list[str] | None]:
     return words[0], None
 
 
-def echo(args: list[str]) -> None:
-    print(" ".join(args))
-
-
 def main():
     while True:
         sys.stdout.write("$ ")
         command, args = parse(input())
-        match command:
-            case "exit":
-                break
-            case "echo":
-                echo(args)
-            case _:
-                print(f"{command}: command not found")
+        command_func = funcs.COMMAND.get(command, None)
+        if command == "exit":
+            break
+        if command_func is None:
+            print(f"{command}: command not found")
+        command_func(args)
 
 
 if __name__ == "__main__":
