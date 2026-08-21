@@ -87,6 +87,6 @@ def chdir(path: str) -> None:
     try:
         os.chdir(expanded_path)
     except FileNotFoundError:
-        print(f"cd: {path}: No such file or directory.")
+        print(f"cd: {path}: No such file or directory")
     except NotADirectoryError:
         print(f"cd: not a directory: {path}")
