@@ -27,7 +27,7 @@ class CommandDict(dict):
         return value
 
 
-BUILTINS = []
+BUILTINS = ["exit"]
 COMMANDS: dict[str, callable] = CommandDict()
 
 
