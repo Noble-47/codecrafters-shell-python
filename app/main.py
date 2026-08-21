@@ -11,8 +11,6 @@ def main():
         command_func = funcs.COMMANDS.get(command)
         if command == "exit":
             break
-        # elif args:
-        #    command_func(args)
         else:
             command_func(args)
 

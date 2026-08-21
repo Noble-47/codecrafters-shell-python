@@ -27,10 +27,8 @@ class CommandDict(dict):
         return value
 
 
-BUILTINS = []  # ["exit", "echo", "type", "pwd", "cd"]
+BUILTINS = []
 COMMANDS: dict[str, callable] = CommandDict()
-
-# CommandDict({"echo": echo, "type": type_fn, "pwd": pwd, "cd": chdir})
 
 
 def command(name: str) -> Callable:
@@ -38,9 +36,6 @@ def command(name: str) -> Callable:
     cmd_name = name
 
     def decorator(func: Callable):
-
-        COMMANDS[cmd_name] = func
-
         is_multi_value = False
         sig = inspect.signature(func)
         for param in sig.parameters.values():
@@ -57,7 +52,8 @@ def command(name: str) -> Callable:
                 return func(args)
             return func(args[0])
 
-        return wrapper
+        COMMANDS[cmd_name] = wrapper
+        return func
 
     return decorator
 
