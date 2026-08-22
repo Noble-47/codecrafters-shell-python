@@ -1,4 +1,5 @@
 import os
+import shlex
 
 
 def parse(line: str) -> tuple[str, list[str] | None]:
@@ -6,7 +7,7 @@ def parse(line: str) -> tuple[str, list[str] | None]:
     command = words.pop(0)
     if not words:
         return command, None
-    args = [words[0].replace("'", "")]
+    args = shlex.split(words[0], posix=True)
     return command, args
 
 
