@@ -3,7 +3,6 @@ import os
 
 def parse(line: str) -> tuple[str, list[str] | None]:
     words = line.split(" ", 1)
-    print(words)
     command = words.pop(0)
     if not words:
         return command, None
