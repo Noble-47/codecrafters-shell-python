@@ -3,9 +3,13 @@ import os
 
 def parse(line: str) -> tuple[str, list[str] | None]:
     words = line.split(" ")
-    if len(words) > 1:
-        return words[0], words[1:]
-    return words[0], None
+    command = words.pop(0)
+    if not words:
+        return command, None
+    args = []
+    for arg in words:
+        args.append(arg.strip("'"))
+    return command, args
 
 
 def search_path(command: str) -> str:
