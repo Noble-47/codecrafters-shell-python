@@ -2,13 +2,12 @@ import os
 
 
 def parse(line: str) -> tuple[str, list[str] | None]:
-    words = line.split(" ")
+    words = line.split(" ", 1)
+    print(words)
     command = words.pop(0)
     if not words:
         return command, None
-    args = []
-    for arg in words:
-        args.append(arg.strip("'"))
+    args = [words[0].replace("'", "")]
     return command, args
 
 
