@@ -3,11 +3,10 @@ import shlex
 
 
 def parse(line: str) -> tuple[str, list[str] | None]:
-    words = line.split(" ", 1)
-    command = words.pop(0)
-    if not words:
+    args = shlex.split(line, posix=True)
+    command = args.pop(0)
+    if not args:
         return command, None
-    args = shlex.split(words[0], posix=True)
     return command, args
 
 
